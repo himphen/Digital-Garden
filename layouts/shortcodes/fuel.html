@@ -1,0 +1,33 @@
+{{- $postPath := "australia-fuel-discount-guide-2025" -}}
+{{- $site := .Page.Site -}}
+{{- $targetPost := $site.GetPage (printf "/posts/%s" $postPath) -}}
+
+{{- if $targetPost -}}
+<div class="postref-container">
+  <a href="{{ $targetPost.RelPermalink }}" class="postref-link not-prose" target="_blank">
+    <div class="postref-card">
+      <div class="postref-readmore">
+        <strong>⭐ 入油優惠：</strong>
+      </div>
+
+      <div class="postref-card-inner">
+        {{- $image := $targetPost.Resources.Get "feature.jpg" -}}
+        {{- if $image -}}
+        <div class="postref-image">
+          <img 
+            src="{{ $targetPost.RelPermalink }}{{ $image }}" 
+            alt="{{ $targetPost.Title }}"
+            loading="lazy"
+          />
+        </div>
+        {{- end -}}
+        
+        <div class="postref-content">
+          <h3 class="postref-title">{{ $targetPost.Title }}</h3>
+          <div class="postref-description">詳細介紹如何找即時油站價格及優惠時機，及如何使用 Wilson App 提供 6c/L 折扣。</div>
+        </div>
+      </div>
+    </div>
+  </a>
+</div>
+{{- end -}}
